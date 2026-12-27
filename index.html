@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lafal latihan bicara</title>
+<meta name="claude:search" content="Pelatih bicara berbasis kamera dalam Bahasa Indonesia. Melacak gerak bibir dan lirikan mata secara langsung, melatih bentuk vokal A I U E O dan senam bibir, lalu menilai pembacaan naskah dengan skor, garis waktu, dan saran. Bisa juga menganalisis video. Tampilan merah muda dengan gambar mulut besar. Speech coach, lip and gaze tracking, articulation trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff8d8f,#35060f);--soft:light-dark(#ffe6e1,#4d0d1a);--ink:light-dark(#2c0610,#ffe9e5);--dim:light-dark(#6d2a35,#eeb0ae);--lip:light-dark(#d3122f,#e8213d);--go:light-dark(#1b2bd1,#a9b5ff);--on:light-dark(#fff,#12093a);--line:light-dark(#2c061033,#ffe9e533)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:17px;line-height:1.3}
+p{margin:0;max-width:62ch}
+button,.btn,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:48px;padding:10px 20px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;transition:transform .12s}
+button:active,.btn:active{transform:scale(.97)}
+.main{background:var(--go);border-color:var(--go);color:var(--on)}
+:focus-visible,.btn:focus-within{outline:3px solid var(--go);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding:0 max(16px,4vw)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:14px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-block:12px}
+.logo{font:600 20px Unbounded,sans-serif;border:0;padding:0;min-height:44px}
+nav{display:flex;gap:2px;margin-inline:-10px}
+nav button{border:0;padding:8px 10px;min-height:44px;font-weight:500;font-size:15px;border-radius:12px}
+nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+</style>
+<header><div class="wrap">
+  <button class="logo" id="logo" data-go="home">Lafal</button>
+  <nav aria-label="Menu latihan"><button id="nav-vokal" data-go="vokal">Vokal</button><button id="nav-senam" data-go="senam">Senam</button><button id="nav-baca" data-go="baca">Naskah</button><button id="nav-maju" data-go="maju">Kemajuan</button></nav>
+</div></header>
+
+<main>
+<style>
+#home .top{display:grid;gap:12px 40px;align-items:center;padding-block:8px 36px}
+#home .top>div:first-child{display:grid;gap:18px}
+#home .mouth{width:100%;max-width:560px;margin:auto;display:block}
+.vow{display:flex;justify-content:center;gap:8px}
+.vow button{width:52px;height:52px;padding:0;font:600 20px Unbounded,sans-serif}
+.vow button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#homeTip{text-align:center;min-height:3em;margin:12px auto 0;max-width:36ch}
+.steps{background:var(--soft);padding-block:clamp(32px,5vw,56px)}
+.steps .wrap{display:grid;gap:28px}
+.modes{display:grid;gap:0;border-top:2px solid var(--ink)}
+.modes button{border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:20px 0;display:grid;grid-template-columns:1fr auto;gap:4px 16px;text-align:left;font-weight:400;justify-content:stretch;align-items:center}
+.modes b{font:600 20px/1.2 Unbounded,sans-serif}.modes span{grid-column:1;color:var(--dim)}.modes i{grid-area:1/2/3/3;font-style:normal;font-weight:700;color:var(--go)}
+@media(min-width:760px){#home .top{grid-template-columns:1fr 1.05fr;min-height:min(600px,76vh)}}
+</style>
+<section id="home">
+  <div class="wrap top">
+    <div>
+      <h1>Latih gerak mulutmu, bicara jadi lebih jelas</h1>
+      <p>Lafal melacak bibir dan lirikan matamu lewat kamera, menunjukkan bentuk yang benar, lalu memberi tahu apa yang perlu diperbaiki.</p>
+      <div class="row"><button class="main" id="startCam" data-go="vokal">Mulai latihan</button><label class="btn" id="homeUpL">Analisis video<input type="file" accept="video/*" class="up" id="homeUp" hidden></label></div>
+      <p class="small">Wajahmu diproses di perangkat ini saja. Tidak ada video yang dikirim ke mana pun.</p>
+    </div>
+    <div>
+      <svg class="mouth" id="homeMouth" viewBox="0 20 400 270" role="img" aria-label="Gambar bentuk mulut untuk vokal terpilih"></svg>
+      <div class="vow" id="homeVow" role="group" aria-label="Pilih vokal"></div>
+      <p id="homeTip"></p>
+    </div>
+  </div>
+  <div class="steps"><div class="wrap">
+    <h2>Tiga latihan, sekitar lima menit</h2>
+    <div class="modes">
+      <button id="m1" data-go="vokal"><b>Bentuk vokal</b><span>Tirukan A, I, U, E, O dan tahan. Sekaligus mengukur rentang gerak mulutmu.</span><i>1 menit</i></button>
+      <button id="m2" data-go="senam"><b>Senam bibir dan mata</b><span>Lemaskan rahang dan bibir, lalu latih tatapan ke lensa. Hitungannya otomatis.</span><i>1 menit</i></button>
+      <button id="m3" data-go="baca"><b>Baca naskah</b><span>Baca teks di depan kamera, dapatkan skor dan saran yang menunjuk detiknya.</span><i>1–3 menit</i></button>
+    </div>
+    <div class="row"><button id="demo">Lihat contoh hasil</button></div>
+  </div></div>
+</section>
+
+<style>
+#train{padding-block:4px 48px}
+#train .grid{display:grid;gap:20px}
+.stage{position:relative;background:#1d0309;border-radius:22px;overflow:hidden;aspect-ratio:4/3;max-height:58vh;width:100%;display:grid;place-items:center;color:#ffe9e5}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage.flip video,.stage.flip canvas{transform:scaleX(-1)}
+.stage.file video,.stage.file canvas{object-fit:contain}
+.cover{position:relative;z-index:2;display:grid;gap:14px;justify-items:center;text-align:center;padding:24px;max-width:420px}
+.cover .main{background:#ffe9e5;border-color:#ffe9e5;color:#2c0610}.cover .btn{border-color:#ffe9e5}
+.say{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;background:#1d0309e0;border-radius:14px;padding:10px 14px;text-align:center;font-weight:700;font-size:18px}
+.count{position:absolute;z-index:3;font:600 110px Unbounded,sans-serif}
+.gauge{position:absolute;z-index:2;right:12px;top:12px;bottom:76px;width:12px;border-radius:9px;background:#ffe9e544;overflow:hidden}
+.gauge i{position:absolute;inset:auto 0 0;background:#ff8d8f;height:0}
+.prog{height:8px;width:min(240px,60vw);border-radius:9px;background:#ffe9e533;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#ff8d8f}
+.panel{display:grid;gap:16px;align-content:start}
+.target{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:16px;align-items:center}
+.target svg{width:100%}.target b{font:600 clamp(52px,9vw,84px)/1 Unbounded,sans-serif;display:block}
+.hold{height:18px;border-radius:99px;background:var(--soft);overflow:hidden}.hold i{display:block;height:100%;width:0;background:var(--go)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{min-height:44px;padding:8px 16px;font-weight:500}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.big{font:600 clamp(64px,14vw,120px)/1 Unbounded,sans-serif}
+.script{background:var(--soft);border-radius:18px;padding:18px 20px;font-size:24px;line-height:1.6;max-height:40vh;overflow-y:auto;overscroll-behavior:contain;font-weight:500;white-space:pre-line;overflow-wrap:anywhere}
+textarea{width:100%;min-height:150px;border:2px solid var(--ink);border-radius:18px;background:var(--soft);padding:14px 16px;font-size:18px;resize:vertical}
+select{min-height:48px;border:2px solid var(--ink);border-radius:14px;background:var(--soft);padding:6px 12px;font-size:16px}
+#train.reading .stage{aspect-ratio:16/9;max-height:30vh}#train.rec #texts,#train.rec #words,#train.rec #trTitle{display:none}#train.rec .script{max-height:44vh}@media(max-width:759px){#train.rec .panel{order:-1}}
+@media(min-width:760px){#train .grid{grid-template-columns:1.15fr 1fr;align-items:start}#train.reading .stage{aspect-ratio:4/3;max-height:58vh}}
+</style>
+<section id="train" class="wrap" hidden>
+  <h2 id="trTitle" style="margin:10px 0 16px"></h2>
+  <div class="grid">
+    <div class="stage flip" id="stage">
+      <video id="cam" playsinline muted></video><canvas id="ov"></canvas>
+      <div class="gauge" id="gauge" hidden aria-hidden="true"><i></i></div>
+      <div class="cover" id="cover">
+        <p id="covT">Nyalakan kamera untuk mulai. Duduk menghadap cahaya, wajah terlihat penuh.</p>
+        <div class="prog" id="prog" hidden><i></i></div>
+        <button class="main" id="camBtn">Nyalakan kamera</button>
+        <label class="btn" id="covUpL">Pilih atau rekam video<input type="file" accept="video/*" class="up" id="covUp" hidden></label>
+      </div>
+      <div class="count" id="count" hidden></div>
+      <div class="say" id="say" role="status" hidden></div>
+    </div>
+    <div class="panel" id="pVokal">
+      <div class="target"><svg id="tgMouth" viewBox="0 20 400 270" aria-hidden="true"></svg><div><b id="tgV">A</b><span id="tgN"></span></div></div>
+      <p id="tgTip"></p>
+      <div class="hold" role="progressbar" aria-label="Lama menahan bentuk" id="hold"><i></i></div>
+      <div class="row"><button id="skip">Lewati</button></div>
+      <p class="small">Pertama kali, rilekskan mulut sebentar supaya Lafal mengenali ukuran bibirmu.</p>
+    </div>
+    <div class="panel" id="pSenam">
+      <div class="pick" id="drills" role="group" aria-label="Pilih senam"></div>
+      <div class="big" id="reps">0</div>
+      <p id="drTip"></p>
+      <div class="hold"><i id="drBar"></i></div>
+      <div class="row"><button id="drReset">Ulangi hitungan</button></div>
+    </div>
+    <div class="panel" id="pBaca">
+      <div class="pick" id="texts" role="group" aria-label="Pilih naskah"></div>
+      <textarea id="own" aria-label="Naskahmu sendiri" placeholder="Tulis atau tempel naskahmu di sini" maxlength="4000" hidden></textarea>
+      <div class="script" id="script" tabindex="0"></div>
+      <div class="row"><button class="main" id="rec">Mulai baca</button>
+        <select id="pace" aria-label="Gulir otomatis"><option value="0">Gulir manual</option><option value="110">Gulir santai</option><option value="130">Gulir sedang</option><option value="150">Gulir cepat</option></select></div>
+      <p class="small" id="words"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+#result{padding-bottom:0}
+.head{display:grid;gap:8px 40px;align-items:center;padding-block:12px 30px}
+.score{font:600 clamp(110px,26vw,220px)/.9 Unbounded,sans-serif;letter-spacing:-.05em}
+.head>div{display:grid;gap:12px}
+.sheet{background:var(--soft);padding-block:clamp(28px,4vw,52px)}.sheet>.wrap{display:grid;gap:34px}
+.met{display:grid;gap:18px 40px}
+.met div{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.met b{font-weight:700}.met em{font:600 20px Unbounded,sans-serif}.met span{grid-column:1/-1;color:var(--dim);font-size:15px}
+.met u{grid-column:1/-1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}.met u i{display:block;height:100%;background:var(--ink)}
+.met .low u i{background:var(--lip)}
+.fix{display:grid;gap:24px;margin:0;padding:0;list-style:none}
+.fix li{display:grid;gap:10px;justify-items:start;border-top:2px solid var(--ink);padding-top:16px;align-content:start}
+.fix h3{font-size:20px}
+.tl{width:100%;height:170px;display:block;cursor:pointer}
+#play{width:100%;max-height:50vh;border-radius:18px;background:#1d0309}
+@media(min-width:760px){.head{grid-template-columns:auto 1fr}.met{grid-template-columns:1fr 1fr}.fix{grid-template-columns:repeat(3,1fr)}.fix li:only-child{grid-column:span 2}}
+</style>
+<section id="result" hidden>
+  <div class="wrap head">
+    <div class="score" id="rScore"></div>
+    <div><h2 id="rTitle"></h2><p id="rSub"></p>
+      <div class="row"><button class="main" id="again">Coba lagi</button><button id="copy">Salin hasil</button></div></div>
+  </div>
+  <div class="sheet"><div class="wrap">
+    <div id="rFixBox"><h2 style="margin-bottom:18px">Perbaiki ini dulu</h2><ul class="fix" id="fix"></ul></div>
+    <div><h2 style="margin-bottom:18px">Rincian</h2><div class="met" id="met"></div>
+      <div class="row" id="partBox" style="margin-top:20px"><label for="part">Naskah yang terbaca</label><select id="part"><option value="1">Semua</option><option value=".75">Tiga perempat</option><option value=".5">Setengah</option><option value=".25">Seperempat</option></select></div></div>
+    <div id="rTime"><h2>Bukaan mulut dari awal sampai akhir</h2><p class="small" id="tlNote" style="margin:8px 0 14px"></p>
+      <svg class="tl" id="tl" role="img" aria-label="Grafik bukaan mulut sepanjang rekaman"></svg>
+      <video id="play" controls playsinline hidden></video></div>
+    <p class="small">Skor dihitung dari gerak bibir dan mata, bukan suara. Pada video yang diunggah, arah pandang yang paling sering dianggap sebagai lensa. Patokannya dibuat untuk latihan, bukan ukuran baku atau alat medis.</p>
+  </div></div>
+</section>
+
+<style>
+#maju{padding-block:10px 56px}#maju,#maju>div{display:grid;gap:22px}
+#hist{width:100%;height:240px;display:block}
+.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.log li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.log b{font-family:Unbounded,sans-serif;font-weight:600;white-space:nowrap}
+</style>
+<section id="maju" class="wrap" hidden>
+  <h2 id="mjT"></h2><p id="mjS"></p>
+  <div id="mjBody"><svg id="hist" role="img" aria-label="Grafik skor baca naskah"></svg><ul class="log" id="log"></ul></div>
+  <div class="row" style="display:flex"><button class="main" id="mjGo" data-go="baca">Baca naskah</button><button id="wipe">Hapus riwayat</button></div>
+  <p class="small">Riwayat tersimpan di browser ini saja.</p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

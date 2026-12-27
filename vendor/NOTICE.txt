@@ -1,0 +1,2 @@
+MediaPipe Tasks Vision 0.10.35 dan Face Landmarker (c) The MediaPipe Authors, lisensi Apache 2.0.
+https://www.apache.org/licenses/LICENSE-2.0
