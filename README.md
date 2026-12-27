@@ -4,6 +4,8 @@ Pelatih bicara lewat kamera, dalam Bahasa Indonesia. Lafal melacak gerak bibir d
 
 **Coba:** https://lafal.syaifulamin.web.id/
 
+Dibuat oleh Syaiful Amin, Instagram [@syaiful.amin.id](https://www.instagram.com/syaiful.amin.id/).
+
 ## Latihan
 
 - **Vokal**: menirukan bentuk A, I, U, E, O dengan panduan langsung.
@@ -37,4 +39,5 @@ Lalu buka http://localhost:8000.
 | `index.html` | Tampilan |
 | `app.js` | Kamera, latihan, hasil, riwayat |
 | `analysis.js` | Perhitungan skor, arah mata, dan saran |
+| `share.js` | Kartu skor dan tombol bagikan |
 | `vendor/` | MediaPipe Tasks Vision dan model Face Landmarker, lisensi Apache 2.0 |

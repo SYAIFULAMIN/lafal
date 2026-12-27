@@ -1,4 +1,5 @@
 import { OUTER, INNER, VOWELS, DEFAULT_CALIB, clamp, features, gaze, match, analyze, advice } from './analysis.js';
+import { drawCard, caption, links } from './share.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -417,7 +418,7 @@ function showResult(x) { go('hasil'); paint(x); }
 function paint(x) {
   cur = x;
   $('rScore').textContent = x.score; $('rTitle').textContent = x.title; $('rSub').textContent = x.sub;
-  $('again').dataset.go = x.kind;
+  $('again').dataset.go = x.kind; $('share').hidden = !!x.demo;
   $('met').innerHTML = x.met.map(m => `<div class="${m.s != null && m.s < 60 ? 'low' : ''}"><b>${esc(m.n)}</b><em>${m.s ?? 'n/a'}</em><u><i style="width:${m.s ?? 0}%"></i></u><span>${esc(m.v)}</span></div>`).join('');
   $('fix').innerHTML = (x.fix.length ? x.fix : [{ t: 'Naikkan tantangannya', d: 'Semua aspek sudah baik. Coba naskah pelafalan sulit, atau naskahmu sendiri yang lebih panjang.', go: 'baca', b: 'Baca lagi' }])
     .map((f, i) => { const dr = f.go in DRILLS; return `<li><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><button id="fx${i}" data-go="${dr ? 'senam' : f.go}"${dr ? ` data-drill="${f.go}"` : ''}>${esc(f.b)}</button></li>`; }).join('');
@@ -454,6 +455,39 @@ $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Tersalin'; } catch { $('copy').textContent = 'Gagal menyalin'; }
   setTimeout(() => $('copy').textContent = 'Salin hasil', 1800);
 };
+
+/* ---------- Bagikan ---------- */
+let card = null, cardUrl = null;
+$('share').onclick = async () => {
+  const x = cur, t = caption(x), l = links(t), dlg = $('shareBox');
+  card = null; if (cardUrl) URL.revokeObjectURL(cardUrl);
+  $('cardImg').removeAttribute('src'); $('shText').value = t; $('shNote').textContent = 'Menyiapkan gambar skor.';
+  $('shT').href = l.threads; $('shW').href = l.wa; $('shF').href = l.fb;
+  $('shGo').hidden = true; $('shSave').hidden = true;
+  dlg.showModal();
+  try {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    mouthDrawer(svg)(SHAPES[x.score >= 85 ? 'A' : x.score >= 65 ? 'E' : 'U']);
+    const blob = await drawCard(x, svg);
+    if (cur !== x) return;
+    card = new File([blob], 'skor-lafal.png', { type: 'image/png' });
+    cardUrl = URL.createObjectURL(card); $('cardImg').src = cardUrl; $('shSave').href = cardUrl;
+    let can = false; try { can = !!navigator.canShare?.({ files: [card] }); } catch {}
+    $('shGo').hidden = !can; $('shSave').hidden = !!window.claude;
+    $('shNote').textContent = can ? 'Untuk story IG, status WA, atau FB: tekan Bagikan gambar, lalu pilih aplikasinya.' : 'Simpan gambarnya, lalu unggah ke story IG, status WA, atau FB.';
+  } catch (e) { console.error(e); $('shNote').textContent = 'Gambar gagal dibuat. Kamu masih bisa membagikan teksnya.'; }
+};
+$('shGo').onclick = async () => {
+  try { await navigator.share({ files: [card], text: $('shText').value }); }
+  catch (e) { if (e.name !== 'AbortError') $('shNote').textContent = 'Berbagi langsung tidak berhasil. Simpan gambarnya, lalu unggah manual.'; }
+};
+$('shText').oninput = () => { const l = links($('shText').value); $('shT').href = l.threads; $('shW').href = l.wa; };
+$('shCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('shText').value); $('shCopy').textContent = 'Tersalin'; } catch { $('shText').select(); $('shCopy').textContent = 'Tekan lama untuk salin'; }
+  setTimeout(() => $('shCopy').textContent = 'Salin teks', 1800);
+};
+$('shClose').onclick = () => $('shareBox').close();
+$('shareBox').onclick = e => { if (e.target === $('shareBox')) $('shareBox').close(); };
 
 /* ---------- Contoh ---------- */
 function sample() {
