@@ -2,7 +2,7 @@
 
 Pelatih bicara lewat kamera, dalam Bahasa Indonesia. Lafal melacak gerak bibir dan lirikan mata, lalu memberi skor dan saran latihan.
 
-**Coba:** https://syaifulamin.github.io/lafal/
+**Coba:** https://lafal.syaifulamin.web.id/
 
 ## Latihan
 
