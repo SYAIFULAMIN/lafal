@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Tema" parent="android:Theme.DeviceDefault.DayNight">
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:windowActionBar">false</item>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/latar</item>
-        <item name="android:statusBarColor">@color/latar</item>
-        <item name="android:navigationBarColor">@color/latar</item>
-        <item name="android:windowLightStatusBar">@bool/terang</item>
-        <item name="android:windowLightNavigationBar">@bool/terang</item>
     </style>
 </resources>

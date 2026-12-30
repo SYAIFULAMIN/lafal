@@ -2,6 +2,7 @@
 name: Build APK
 on:
   push:
+    paths: ['android/**', 'vendor/face_landmarker.task', '.github/workflows/build-apk.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +28,16 @@ jobs:
           else
             echo "::warning::Secret DEBUG_KEYSTORE_BASE64 belum ada. Hapus aplikasi lama sebelum memasang APK baru."
           fi
-          gradle :app:assembleDebug --stacktrace
+          gradle :app:recordRoborazziDebug :app:assembleDebug
           mv app/build/outputs/apk/debug/app-debug.apk ../CerminBicara.apk
       - uses: actions/upload-artifact@v7
         with: { path: CerminBicara.apk, archive: false }
+      # SEMENTARA: potret layar ke log untuk diperiksa
+      - if: always()
+        working-directory: android/app/build/layar
+        run: |
+          sudo apt-get install -y -qq imagemagick webp >/dev/null 2>&1
+          ls -la
+          montage beranda.png beranda-gelap.png latihan.png naskah.png vokal.png senam.png baca.png hasil.png kemajuan.png kemajuan-kosong.png -tile 5x -geometry 400x+8+8 /tmp/a.png
+          montage hasil-penuh.png kartu.png vokal-kecil.png -tile 3x -geometry 480x+8+8 /tmp/b.png
+          for n in a b; do cwebp -quiet -q 60 /tmp/$n.png -o /tmp/$n.webp; echo "MULAI-$n"; base64 -w 3000 /tmp/$n.webp; echo "AKHIR-$n"; done

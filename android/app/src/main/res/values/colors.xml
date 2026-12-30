@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="latar">#ff8d8f</color>
+    <color name="latar">#fff5f3</color>
     <color name="ikon">#ff8d8f</color>
-    <bool name="terang">true</bool>
 </resources>
