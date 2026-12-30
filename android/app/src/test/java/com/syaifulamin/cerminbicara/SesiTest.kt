@@ -45,8 +45,9 @@ class SesiTest {
 
     @Test fun wajahHilangDiberiTahu() {
         val vm = sesi("tatap")
+        val awal = vm.ui.value.hitung
         repeat(13) { vm.maju(null) }
         assertTrue(vm.ui.value.petunjuk.startsWith("Wajah tidak terlihat"))
-        assertEquals(0.0, vm.ui.value.hitung, 0.0)
+        assertEquals(awal, vm.ui.value.hitung, 0.0)
     }
 }

@@ -91,7 +91,7 @@ fun BerandaScreen(riwayat: List<Catatan>, mulai: (String) -> Unit, video: () -> 
                     }
                 }
             }
-            Kelompok { Baris(R.drawable.ic_video, "Nilai video dari galeri", "Untuk rekaman yang sudah ada", video) }
+            Kelompok { Baris(R.drawable.ic_video, "Nilai video dari galeri", "Rekaman yang sudah ada", video) }
         }
     }
     if (tentang) ModalBottomSheet({ tentang = false }) { Tentang() }

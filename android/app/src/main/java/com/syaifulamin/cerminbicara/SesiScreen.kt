@@ -133,7 +133,7 @@ fun SesiScreen(
                 }
             }
             // Naskah di atas, sedekat mungkin dengan lensa, supaya mata tidak turun saat membaca.
-            if (teks != null) Prompter(teks, tempo, ui, Modifier.weight(1.1f))
+            if (teks != null) Prompter(teks, tempo, ui, Modifier.weight(1.1f).padding(bottom = 12.dp))
             Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp).clip(MaterialTheme.shapes.large).background(Color.Black)) {
                 kamera()
                 GarisWajah(wajah)
@@ -157,7 +157,7 @@ private fun PanelVokal(ui: SesiUi, lewati: () -> Unit) = Column(Modifier.fillMax
         Mulut(ui.vokal.bentuk, Modifier.width(150.dp))
         Column {
             Text(ui.vokal.name, style = MaterialTheme.typography.displayLarge)
-            Text("Tahan sampai penuh", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("${ui.vokal.ordinal + 1} dari 5", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     Text(ui.vokal.tip, minLines = 2, style = MaterialTheme.typography.bodyLarge)
@@ -206,7 +206,7 @@ private fun Prompter(teks: String, tempo: Int, ui: SesiUi, modifier: Modifier) {
         val ke = (ui.detik / (kata * 60.0 / tempo) * tinggi - gulir.viewportSize * .4).toInt()
         if (ke > gulir.value) gulir.scrollTo(ke)
     }
-    Text(teks, modifier.fillMaxWidth().verticalScroll(gulir).padding(20.dp, 8.dp, 20.dp, 16.dp), fontSize = 24.sp, lineHeight = 36.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
+    Text(teks, modifier.fillMaxWidth().verticalScroll(gulir).padding(20.dp, 8.dp, 20.dp, 24.dp), fontSize = 24.sp, lineHeight = 36.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
 }
 
 /** Garis bibir dan mata di atas pratinjau, dicerminkan dan dipotong sama seperti FILL_CENTER. */
