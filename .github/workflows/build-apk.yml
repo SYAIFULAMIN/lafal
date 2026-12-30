@@ -64,7 +64,7 @@ jobs:
           T=app/src/androidTest; mkdir -p $T/assets $T/java/uji
           # Foto domain publik NASA (Eileen Collins) dari scikit-image
           python -c "from skimage import data,io; io.imsave('/tmp/w.png', data.astronaut())"
-          ffmpeg -loglevel error -loop 1 -i /tmp/w.png -t 5 -r 30 -vf "crop=340:340:60:0,scale=720:720" -pix_fmt yuv420p $T/assets/wajah.mp4
+          ffmpeg -loglevel error -loop 1 -i /tmp/w.png -t 8 -r 30 -filter_complex "crop=340:340:60:0,scale=720:720,split[a][b];[b]scale=w=720:h='720+60*abs(sin(6*t))':eval=frame,crop=720:720:0:0[c];[a][c]overlay" -pix_fmt yuv420p $T/assets/wajah.mp4
           cat > $T/java/uji/VideoUji.kt <<'K'
           package uji
           import android.net.Uri
@@ -96,14 +96,22 @@ jobs:
           gradle -q :app:connectedDebugAndroidTest || echo UJI-VIDEO-GAGAL
           adb logcat -d -s UJI | tail -3
           gradle -q :app:installDebug; adb logcat -c
+          SO=$(find ~/.gradle -name 'tasks-vision*.aar' | head -1); mkdir -p /tmp/so; unzip -qo $SO 'jni/arm64-v8a/*' -d /tmp/so; for l in /tmp/so/jni/arm64-v8a/*.so; do echo "PERATAAN $(basename $l) $(readelf -lW $l | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')"; done
+          adb push app/src/androidTest/assets/wajah.mp4 /sdcard/Movies/wajah.mp4; adb shell content call --uri content://media --method scan_volume --arg external_primary; sleep 3
           adb shell am start -W -n $P/.MainActivity; sleep 6; foto 1
           ketuk Mulai 3; foto 2
           ketuk "Izinkan kamera" 3; ketuk "While using the app" 20; foto 3
           ketuk "Tutup latihan" 2; ketuk Latihan 2; foto 4; ketuk "Pembuka video" 2; ketuk "Buka kamera" 12; foto 5
           adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 1; ketuk Beranda 2; ketuk "Tentang aplikasi" 2; foto 6
+          adb shell input keyevent BACK; sleep 1; ketuk "Nilai video dari galeri" 6; foto 7; adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull -q /sdcard/u.xml /tmp/u.xml; python3 - <<'Y' > /tmp/xy
+          import re
+          t=open('/tmp/u.xml').read(); m=re.search(r'content-desc="Video[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',t)
+          print((int(m[1])+int(m[3]))//2,(int(m[2])+int(m[4]))//2) if m else print(180,1500)
+          Y
+          adb shell input tap $(cat /tmp/xy); sleep 3; foto 8; ketuk Done 1; ketuk Add 1; sleep 25; foto 9
           adb shell pidof $P && echo MASIH-HIDUP
           adb logcat -d | grep -E "AndroidRuntime|FATAL|E Sesi|E Kamera|W Kamera|UnsatisfiedLink|Video   :" | head -40
-          montage /tmp/e[1-6].png -tile 6x -geometry 360x+6+6 /tmp/a.png; cwebp -quiet -q 60 /tmp/a.png -o /tmp/a.webp; echo MULAI-a; base64 -w 3000 /tmp/a.webp; echo AKHIR-a
+          montage /tmp/e[1-9].png -tile 5x -geometry 360x+6+6 /tmp/a.png; cwebp -quiet -q 60 /tmp/a.png -o /tmp/a.webp; echo MULAI-a; base64 -w 3000 /tmp/a.webp; echo AKHIR-a
           S
           sed -i 's/^          //' /tmp/uji.sh
       - uses: reactivecircus/android-emulator-runner@v2

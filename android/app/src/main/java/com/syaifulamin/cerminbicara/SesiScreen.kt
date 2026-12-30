@@ -84,6 +84,7 @@ import kotlinx.coroutines.CancellationException
 
 @Composable
 fun SesiRoute(tutup: () -> Unit, keHasil: () -> Unit, vm: SesiViewModel = viewModel()) {
+    BilahTerang()
     val ctx = LocalContext.current
     fun diizinkan() = ctx.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
     var izin by remember { mutableStateOf(diizinkan()) }

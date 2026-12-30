@@ -3,6 +3,7 @@ package com.syaifulamin.cerminbicara
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -19,6 +20,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 
 val Koral = Color(0xFFFF8D8F)
 val Tinta = Color(0xFF2C0610)
@@ -70,6 +73,17 @@ private val Huruf = Typography(
     bodyLarge = isi(16), bodyMedium = isi(15), bodySmall = isi(13),
     labelLarge = isi(15, FontWeight.Bold), labelMedium = isi(13, FontWeight.Medium), labelSmall = isi(12, FontWeight.Medium),
 )
+
+/** Layar kamera selalu gelap, jadi ikon bilah status ikut terang selama layar itu terbuka. */
+@Composable
+fun BilahTerang() {
+    val jendela = LocalActivity.current?.window ?: return; val gelap = isSystemInDarkTheme()
+    DisposableEffect(gelap) {
+        val c = WindowCompat.getInsetsController(jendela, jendela.decorView)
+        c.isAppearanceLightStatusBars = false; c.isAppearanceLightNavigationBars = false
+        onDispose { c.isAppearanceLightStatusBars = !gelap; c.isAppearanceLightNavigationBars = !gelap }
+    }
+}
 
 @Composable
 fun TemaCermin(gelap: Boolean = isSystemInDarkTheme(), isi: @Composable () -> Unit) = MaterialTheme(
