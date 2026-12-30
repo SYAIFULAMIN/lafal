@@ -1,6 +1,6 @@
-# Lafal
+# Cermin Bicara
 
-Pelatih bicara lewat kamera, dalam Bahasa Indonesia. Lafal melacak gerak bibir dan lirikan mata, lalu memberi skor dan saran latihan.
+Pelatih bicara lewat kamera, dalam Bahasa Indonesia. Cermin Bicara (sebelumnya Lafal) melacak gerak bibir dan lirikan mata, lalu memberi skor dan saran latihan.
 
 **Coba:** https://lafal.syaifulamin.web.id/
 
@@ -40,4 +40,14 @@ Lalu buka http://localhost:8000.
 | `app.js` | Kamera, latihan, hasil, riwayat |
 | `analysis.js` | Perhitungan skor, arah mata, dan saran |
 | `share.js` | Kartu skor dan tombol bagikan |
-| `vendor/` | MediaPipe Tasks Vision dan model Face Landmarker, lisensi Apache 2.0 |
+| `privasi.html` | Kebijakan privasi, wajib untuk Play Store |
+| `vendor/` | MediaPipe Tasks Vision dan model Face Landmarker (Apache 2.0), huruf Onest dan Unbounded (OFL 1.1) |
+| `android/` | Aplikasi Android yang membungkus halaman ini |
+| `.github/workflows/` | Pembuat APK dan AAB otomatis |
+
+## Aplikasi Android
+
+Aplikasi membawa semua berkas web di dalamnya, jadi bisa dipakai tanpa internet. Perlu Android 10 ke atas.
+
+- **APK untuk dicoba:** tab Actions, buka "Build APK" terbaru, lalu unduh `CerminBicara.apk`.
+- **AAB untuk Play Store:** isi secret `UPLOAD_KEYSTORE_BASE64` dan `UPLOAD_PASSWORD`, naikkan `versionCode` di `android/app/build.gradle.kts`, lalu jalankan "Build Play Store".

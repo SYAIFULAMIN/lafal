@@ -2,20 +2,21 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Lafal latihan bicara</title>
+<title>Cermin Bicara: latihan bicara lewat kamera</title>
 <meta name="claude:search" content="Pelatih bicara berbasis kamera dalam Bahasa Indonesia. Melacak gerak bibir dan lirikan mata secara langsung, melatih bentuk vokal A I U E O dan senam bibir, lalu menilai pembacaan naskah dengan skor, garis waktu, dan saran. Bisa juga menganalisis video. Tampilan merah muda dengan gambar mulut besar. Speech coach, lip and gaze tracking, articulation trainer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Latih gerak mulut dan tatapan mata lewat kamera, lalu dapatkan skor dan saran. Gratis, videomu tidak dikirim ke mana pun.">
 <meta name="author" content="Syaiful Amin">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lafal: latihan bicara lewat kamera">
+<meta property="og:title" content="Cermin Bicara: latihan bicara lewat kamera">
 <meta property="og:description" content="Dapatkan skor bicaramu dan saran latihannya. Gratis. Dibuat oleh @syaiful.amin.id">
 <meta property="og:url" content="https://lafal.syaifulamin.web.id/">
 <meta property="og:image" content="https://lafal.syaifulamin.web.id/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600&display=swap">
 <style>
+@font-face{font-family:Onest;src:url(vendor/fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(vendor/fonts/unbounded.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#ff8d8f,#35060f);--soft:light-dark(#ffe6e1,#4d0d1a);--ink:light-dark(#2c0610,#ffe9e5);--dim:light-dark(#6d2a35,#eeb0ae);--lip:light-dark(#d3122f,#e8213d);--go:light-dark(#1b2bd1,#a9b5ff);--on:light-dark(#fff,#12093a);--line:light-dark(#2c061033,#ffe9e533)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -42,10 +43,10 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 nav{display:flex;gap:2px;margin-inline:-10px}
 nav button{border:0;padding:8px 10px;min-height:44px;font-weight:500;font-size:15px;border-radius:12px}
 nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
-@media(max-width:430px){header .wrap{flex-wrap:nowrap;gap:8px}.logo{font-size:18px}nav{margin-inline:0 -7px}nav button{padding-inline:7px;font-size:14px}}
+@media(max-width:430px){header .wrap{flex-wrap:nowrap;gap:8px}.logo{font-size:14px;line-height:1.1;width:min-content;text-align:left}nav{margin-inline:0 -7px}nav button{padding-inline:7px;font-size:14px}}
 </style>
 <header><div class="wrap">
-  <button class="logo" id="logo" data-go="home">Lafal</button>
+  <button class="logo" id="logo" data-go="home">Cermin Bicara</button>
   <nav aria-label="Menu latihan"><button id="nav-vokal" data-go="vokal">Vokal</button><button id="nav-senam" data-go="senam">Senam</button><button id="nav-baca" data-go="baca">Naskah</button><button id="nav-maju" data-go="maju">Kemajuan</button></nav>
 </div></header>
 
@@ -69,7 +70,7 @@ nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
   <div class="wrap top">
     <div>
       <h1>Latih gerak mulutmu, bicara jadi lebih jelas</h1>
-      <p>Lafal melacak bibir dan lirikan matamu lewat kamera, menunjukkan bentuk yang benar, lalu memberi tahu apa yang perlu diperbaiki.</p>
+      <p>Cermin Bicara melacak bibir dan lirikan matamu lewat kamera, menunjukkan bentuk yang benar, lalu memberi tahu apa yang perlu diperbaiki.</p>
       <div class="row"><button class="main" id="startCam" data-go="vokal">Mulai latihan</button><label class="btn" id="homeUpL">Analisis video<input type="file" accept="video/*" class="up" id="homeUp" hidden></label></div>
       <p class="small">Wajahmu diproses di perangkat ini saja. Tidak ada video yang dikirim ke mana pun.</p>
     </div>
@@ -126,7 +127,7 @@ select{min-height:48px;border:2px solid var(--ink);border-radius:14px;background
         <p id="covT">Nyalakan kamera untuk mulai. Duduk menghadap cahaya, wajah terlihat penuh.</p>
         <div class="prog" id="prog" hidden><i></i></div>
         <button class="main" id="camBtn">Nyalakan kamera</button>
-        <label class="btn" id="covUpL">Pilih atau rekam video<input type="file" accept="video/*" class="up" id="covUp" hidden></label>
+        <label class="btn" id="covUpL"><span id="covUpT">Pilih atau rekam video</span><input type="file" accept="video/*" class="up" id="covUp" hidden></label>
       </div>
       <div class="count" id="count" hidden></div>
       <div class="say" id="say" role="status" hidden></div>
@@ -136,7 +137,7 @@ select{min-height:48px;border:2px solid var(--ink);border-radius:14px;background
       <p id="tgTip"></p>
       <div class="hold" role="progressbar" aria-label="Lama menahan bentuk" id="hold"><i></i></div>
       <div class="row"><button id="skip">Lewati</button></div>
-      <p class="small">Pertama kali, rilekskan mulut sebentar supaya Lafal mengenali ukuran bibirmu.</p>
+      <p class="small">Pertama kali, rilekskan mulut sebentar supaya Cermin Bicara mengenali ukuran bibirmu.</p>
     </div>
     <div class="panel" id="pSenam">
       <div class="pick" id="drills" role="group" aria-label="Pilih senam"></div>
@@ -200,7 +201,7 @@ select{min-height:48px;border:2px solid var(--ink);border-radius:14px;background
   <h2 id="mjT"></h2><p id="mjS"></p>
   <div id="mjBody"><svg id="hist" role="img" aria-label="Grafik skor baca naskah"></svg><ul class="log" id="log"></ul></div>
   <div class="row" style="display:flex"><button class="main" id="mjGo" data-go="baca">Baca naskah</button><button id="wipe">Hapus riwayat</button></div>
-  <p class="small">Riwayat tersimpan di browser ini saja.</p>
+  <p class="small">Riwayat tersimpan di perangkat ini saja.</p>
 </section>
 </main>
 <style>
@@ -213,13 +214,13 @@ dialog::backdrop{background:#1d0309b3}dialog[open]{display:grid;gap:14px}
 dialog .to{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}dialog a.btn{text-decoration:none;padding-inline:8px;color:inherit}dialog a.main{color:var(--on)}
 #shText{min-height:120px;font-size:16px}
 </style>
-<footer><div class="wrap"><p>Dibuat oleh <a href="https://www.instagram.com/syaiful.amin.id/" target="_blank" rel="noopener">Syaiful Amin, @syaiful.amin.id</a></p><p>Gratis untuk latihan bersama</p></div></footer>
+<footer><div class="wrap"><p>Dibuat oleh <a href="https://www.instagram.com/syaiful.amin.id/" target="_blank" rel="noopener">Syaiful Amin, @syaiful.amin.id</a></p><p>Gratis untuk latihan bersama. <a href="privasi.html">Privasi</a></p></div></footer>
 <dialog id="shareBox" aria-labelledby="shH">
   <div class="dh"><h2 id="shH">Bagikan skormu</h2><button id="shClose">Tutup</button></div>
   <img id="cardImg" alt="Kartu skor latihan bicara">
   <p class="small" id="shNote" role="status"></p>
   <button class="main" id="shGo" hidden>Bagikan gambar</button>
-  <a class="btn" id="shSave" download="skor-lafal.png" hidden>Simpan gambar</a>
+  <a class="btn" id="shSave" download="skor-cermin-bicara.png" hidden>Simpan gambar</a>
   <textarea id="shText" aria-label="Teks yang dibagikan"></textarea>
   <div class="to"><a class="btn" id="shT" target="_blank" rel="noopener">Threads</a><a class="btn" id="shW" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="shF" target="_blank" rel="noopener">Facebook</a></div>
   <button id="shCopy">Salin teks</button>

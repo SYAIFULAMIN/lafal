@@ -4,6 +4,9 @@ import { drawCard, caption, links } from './share.js';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Diisi oleh aplikasi Android (MainActivity.java). Di browser biasa nilainya undefined.
+const app = window.CerminApp;
+// Awalan 'lafal.' sengaja dipertahankan supaya riwayat pengguna lama tidak hilang.
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('lafal.' + k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem('lafal.' + k, JSON.stringify(v)); } catch {} };
 
@@ -14,7 +17,7 @@ let hist = load('hist', []);
 const SHAPES = { A: [96, .92, 0], I: [16, 1.12, 0], U: [20, .5, 1], E: [44, 1.04, 0], O: [66, .64, .8] };
 let uid = 0;
 function mouthDrawer(svg) {
-  const id = 'm' + uid++;
+  const id = 'mulut' + uid++; // jangan 'm1': bentrok dengan id tombol di beranda, gigi jadi keluar dari bibir
   svg.innerHTML = `<defs><clipPath id="${id}"><path/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e0716"/><stop offset="1" stop-color="#2a030b"/></linearGradient></defs>
   <path class="o" style="fill:var(--lip)"/><path class="sh" fill="#7a0418" opacity=".35"/><path class="i" fill="url(#${id}g)"/>
   <g clip-path="url(#${id})"><ellipse class="tg" fill="#f0646f"/><rect class="tt" fill="#fff8f2" rx="13"/></g>
@@ -133,7 +136,7 @@ async function startCam() {
     if (!stream) return false;
     $('cover').hidden = true; mode = 'live'; neutral = []; resetVowel();
     $('gauge').hidden = view !== 'baca';
-    try { wake = await navigator.wakeLock?.request('screen'); } catch {}
+    app?.layarNyala(true); try { wake = await navigator.wakeLock?.request('screen'); } catch {}
     requestAnimationFrame(loop);
     return true;
   } catch (e) {
@@ -150,7 +153,7 @@ async function startCam() {
 function stopCam() {
   stream?.getTracks().forEach(t => { t.onended = null; t.stop(); }); stream = null; mode = null;
   cam.pause(); cam.srcObject = null; if (cam.src) { cam.removeAttribute('src'); cam.load(); }
-  cx.clearRect(0, 0, ov.width, ov.height); wake?.release?.().catch(() => {}); wake = null;
+  cx.clearRect(0, 0, ov.width, ov.height); wake?.release?.().catch(() => {}); wake = null; app?.layarNyala(false);
   $('stage').className = 'stage flip'; $('gauge').hidden = true; say('');
   cover('Nyalakan kamera untuk mulai. Duduk menghadap cahaya, wajah terlihat penuh.');
 }
@@ -451,7 +454,7 @@ function drawTl() {
 }
 $('tl').onclick = e => { if (!replay) return; const b = $('tl').getBoundingClientRect(), p = $('play'); p.currentTime = cur.r.t0 + (e.clientX - b.left) / b.width * cur.r.dur; p.play().catch(() => {}); };
 $('copy').onclick = async () => {
-  const t = `Hasil Lafal: ${cur.score}/100\n` + cur.met.map(m => `${m.n}: ${m.s ?? 'tidak dinilai'}`).join('\n') + (cur.fix.length ? '\nFokus berikutnya: ' + cur.fix.map(f => f.t).join('; ') : '');
+  const t = `Hasil Cermin Bicara: ${cur.score}/100\n` + cur.met.map(m => `${m.n}: ${m.s ?? 'tidak dinilai'}`).join('\n') + (cur.fix.length ? '\nFokus berikutnya: ' + cur.fix.map(f => f.t).join('; ') : '');
   try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Tersalin'; } catch { $('copy').textContent = 'Gagal menyalin'; }
   setTimeout(() => $('copy').textContent = 'Salin hasil', 1800);
 };
@@ -470,14 +473,22 @@ $('share').onclick = async () => {
     mouthDrawer(svg)(SHAPES[x.score >= 85 ? 'A' : x.score >= 65 ? 'E' : 'U']);
     const blob = await drawCard(x, svg);
     if (cur !== x) return;
-    card = new File([blob], 'skor-lafal.png', { type: 'image/png' });
+    card = new File([blob], 'skor-cermin-bicara.png', { type: 'image/png' });
     cardUrl = URL.createObjectURL(card); $('cardImg').src = cardUrl; $('shSave').href = cardUrl;
-    let can = false; try { can = !!navigator.canShare?.({ files: [card] }); } catch {}
+    let can = !!app; if (!can) try { can = !!navigator.canShare?.({ files: [card] }); } catch {}
     $('shGo').hidden = !can; $('shSave').hidden = !!window.claude;
     $('shNote').textContent = can ? 'Untuk story IG, status WA, atau FB: tekan Bagikan gambar, lalu pilih aplikasinya.' : 'Simpan gambarnya, lalu unggah ke story IG, status WA, atau FB.';
   } catch (e) { console.error(e); $('shNote').textContent = 'Gambar gagal dibuat. Kamu masih bisa membagikan teksnya.'; }
 };
+/** Kirim gambar ke aplikasi Android. Tanpa teks berarti hanya disimpan ke galeri. */
+async function toApp(text) {
+  const b = new Uint8Array(await card.arrayBuffer()); let s = '';
+  for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
+  $('shNote').textContent = app.gambar(btoa(s), text) ? 'Gambar tersimpan di galeri, album Cermin Bicara.' : 'Gambar gagal disimpan. Kamu masih bisa membagikan teksnya.';
+}
+$('shSave').onclick = e => { if (app) { e.preventDefault(); toApp(''); } };
 $('shGo').onclick = async () => {
+  if (app) return toApp($('shText').value);
   try { await navigator.share({ files: [card], text: $('shText').value }); }
   catch (e) { if (e.name !== 'AbortError') $('shNote').textContent = 'Berbagi langsung tidak berhasil. Simpan gambarnya, lalu unggah manual.'; }
 };
@@ -530,6 +541,9 @@ const ro = new ResizeObserver(() => { drawTl(); if (view === 'maju') drawHist();
 
 /* ---------- Mulai ---------- */
 document.addEventListener('visibilitychange', () => { if (document.hidden && recording) stopRec(true); });
+if (app) $('covUpT').textContent = 'Pilih video';
+// Tombol kembali Android: tutup dialog, lalu ke beranda. false berarti aplikasi boleh keluar.
+window.kembali = () => { if ($('shareBox').open) { $('shareBox').close(); return true; } if (view !== 'home') { go('home'); return true; } return false; };
 $('startCam').addEventListener('click', () => startCam());
 setDrill('senyum'); startVowels(); cover('Nyalakan kamera untuk mulai. Duduk menghadap cahaya, wajah terlihat penuh.');
 // Izin kamera di Claude memuat ulang halaman; kembali ke latihan yang tadi dipilih.

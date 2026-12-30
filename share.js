@@ -46,7 +46,7 @@ export async function drawCard(x, mouth) {
     c.fillStyle = C.line; c.beginPath(); c.roundRect(px, py + 14, 430, 16, 8); c.fill();
     if (m.s > 0) { c.fillStyle = m.s < 60 ? C.lip : C.ink; c.beginPath(); c.roundRect(px, py + 14, Math.max(16, 4.3 * m.s), 16, 8); c.fill(); }
   });
-  txt('Coba gratis di', 540, 1572, O(32), C.dim);
+  txt('Coba Cermin Bicara gratis di', 540, 1572, O(32), C.dim);
   c.fillStyle = C.ink; c.beginPath(); c.roundRect(140, 1594, 800, 88, 44); c.fill();
   txt(SITE.replace(/^https:\/\/|\/$/g, ''), 540, 1652, O(42, 700), C.soft);
   txt('Dibuat oleh ' + MAKER, 540, 1732, O(32), C.dim);
@@ -55,7 +55,7 @@ export async function drawCard(x, mouth) {
 
 export function caption(x) {
   const f = x.fix[0]?.t;
-  return `Skor latihan bicaraku ${x.score}/100 😂` + (f && x.score < 100 ? `\nPR-ku berikutnya: ${f.toLowerCase()}.` : '') + `\n\nSkor kamu berapa? Coba di sini, gratis:\n${SITE}\n\nDibuat oleh ${MAKER}`;
+  return `Skor latihan bicaraku ${x.score}/100 😂` + (f && x.score < 100 ? `\nPR-ku berikutnya: ${f.toLowerCase()}.` : '') + `\n\nSkor kamu berapa? Coba di Cermin Bicara, gratis:\n${SITE}\n\nDibuat oleh ${MAKER}`;
 }
 
 export const links = t => ({
