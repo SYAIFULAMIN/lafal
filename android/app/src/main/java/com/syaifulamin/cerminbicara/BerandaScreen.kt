@@ -128,6 +128,7 @@ private fun Tentang() {
         Text("Skor dihitung dari gerak bibir dan mata, bukan suara. Patokannya dibuat untuk latihan, bukan ukuran baku atau alat medis.")
         Text("Privasi", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
         Text("Kamera diproses di HP ini. Gambar wajah dan video tidak dikirim ke mana pun, dan suara tidak direkam. Rekaman baca naskah disimpan sementara untuk diputar ulang, lalu dihapus saat layar hasil ditutup. Riwayat skor hanya ada di HP ini.")
+        TextButton({ buka.openUri("https://syaifulamin.com/cermin-bicara/privasi/") }) { Text("Kebijakan privasi") }
         TextButton({ buka.openUri("https://www.instagram.com/syaiful.amin.id/") }) { Text("Dibuat oleh Syaiful Amin, @syaiful.amin.id") }
     }
 }
