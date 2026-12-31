@@ -67,7 +67,8 @@ dependencies {
   implementation("androidx.camera:camera-lifecycle:1.7.0")
   implementation("androidx.camera:camera-video:1.7.0")
   implementation("androidx.camera:camera-view:1.7.0")
-  implementation("com.google.mediapipe:tasks-vision:1.5.0")
+  // WorkManager dibawa pustaka ini, tidak dipakai aplikasi, dan membuat versi rilis tertutup saat dibuka.
+  implementation("com.google.mediapipe:tasks-vision:1.5.0") { exclude(group = "androidx.work") }
   testImplementation("junit:junit:4.13.2")
   testImplementation("org.robolectric:robolectric:4.18.1")
   testImplementation("androidx.compose.ui:ui-test-junit4")

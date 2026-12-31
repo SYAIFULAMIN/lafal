@@ -15,6 +15,8 @@ jobs:
           mkdir -p hasil
           keytool -genkeypair -keystore k.jks -storepass android -keypass android -alias uji -keyalg RSA -keysize 2048 -validity 100 -dname "CN=Uji"
           cd android
+          gradle -q :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency androidx.work > ../hasil/asal.txt || true
+          for a in $(find ~/.gradle/caches/modules-2 -name '*.aar' -o -name '*.jar' | grep -iE 'mediapipe|litert|transport|play-services|firebase'); do mkdir -p /tmp/x; rm -rf /tmp/x/*; unzip -qo $a -d /tmp/x; [ -f /tmp/x/classes.jar ] && unzip -qo /tmp/x/classes.jar -d /tmp/x/c; grep -rl 'androidx/work' /tmp/x 2>/dev/null | sed "s|^|$(basename $a) |"; done > ../hasil/pemakai.txt || true
           gradle :app:bundleRelease :app:assembleRelease :app:recordRoborazziDebug
           cp app/build/outputs/bundle/release/*.aab ../hasil/; cp -r app/build/layar ../hasil/layar
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
