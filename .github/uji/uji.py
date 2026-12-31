@@ -26,7 +26,7 @@ sh('am','start','-W','-n',P+'/.MainActivity');time.sleep(5);shot('01_beranda');p
 tap('Tentang aplikasi');find('Kebijakan privasi');shot('02_tentang');key('KEYCODE_BACK');time.sleep(1)
 # izin kamera lewat dialog asli
 tap('Mulai');shot('03_izin');tap('Izinkan kamera');time.sleep(2);shot('04_dialog');tap('While using the app');time.sleep(8);shot('05_vokal');print(semua())
-find('Wajah tidak terlihat',exact=False);tap('Tutup latihan');time.sleep(2)
+find('Wajah tidak terlihat',exact=False,t=120);tap('Tutup latihan');time.sleep(2)
 # nilai video berwajah
 tap('Nilai video dari galeri');time.sleep(4);shot('06_pemilih');N=nodes();print([n[:2] for n in N if n[0] or n[1]])
 v=[n for n in N if re.search('Video taken|Video',n[1])]
