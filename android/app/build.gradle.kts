@@ -36,9 +36,8 @@ android {
   }
   buildTypes {
     release {
-      isMinifyEnabled = true
-      isShrinkResources = true
-      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      // Jangan dipadatkan (R8): pelacak wajah MediaPipe rusak dan aplikasi tertutup saat dibuka.
+      isMinifyEnabled = false
       if (unggah != null) signingConfig = signingConfigs.getByName("unggah")
     }
   }
@@ -67,7 +66,7 @@ dependencies {
   implementation("androidx.camera:camera-lifecycle:1.7.0")
   implementation("androidx.camera:camera-video:1.7.0")
   implementation("androidx.camera:camera-view:1.7.0")
-  // WorkManager dibawa pustaka ini, tidak dipakai aplikasi, dan membuat versi rilis tertutup saat dibuka.
+  // WorkManager ikut terbawa tetapi tidak dipakai, dan menambah izin latar belakang.
   implementation("com.google.mediapipe:tasks-vision:1.5.0") { exclude(group = "androidx.work") }
   testImplementation("junit:junit:4.13.2")
   testImplementation("org.robolectric:robolectric:4.18.1")

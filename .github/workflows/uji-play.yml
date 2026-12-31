@@ -22,7 +22,7 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           $BT/zipalign -P 16 4 app/build/outputs/apk/release/app-release-unsigned.apk ../uji.apk
           $BT/apksigner sign --ks ../k.jks --ks-pass pass:android ../uji.apk
-          $BT/aapt2 dump badging ../uji.apk > ../hasil/badging.txt; ls -l ../uji.apk >> ../hasil/badging.txt
+          $BT/aapt2 dump badging ../uji.apk > ../hasil/badging.txt; $BT/aapt2 dump xmltree --file AndroidManifest.xml ../uji.apk > ../hasil/manifest.txt; ls -l ../uji.apk >> ../hasil/badging.txt
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
