@@ -7,6 +7,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.time.LocalDate
 import java.time.ZoneId
+import androidx.compose.foundation.layout.fillMaxSize
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -17,7 +18,7 @@ import org.robolectric.annotation.GraphicsMode
 /** Memotret tiap layar ke build/layar: gradle :app:recordRoborazziDebug */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], qualifiers = "w360dp-h800dp-xhdpi")
+@Config(sdk = [36], qualifiers = "w360dp-h800dp-xxhdpi")
 class TampilanTest {
     private val kini = LocalDate.of(2026, 12, 31)
     private fun waktu(hari: Long, jam: Int = 7) = kini.minusDays(hari).atTime(jam, 10).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -30,7 +31,7 @@ class TampilanTest {
     private val wajah = mutableStateOf<Wajah?>(Wajah(bibir, bibir.map { (x, y) -> .5f + (x - .5f) * .7f to .64f + (y - .64f) * .5f }, listOf(Triple(.4f, .4f, .02f), Triple(.6f, .4f, .02f)), .75f))
 
     private fun potret(nama: String, gelap: Boolean = false, isi: @Composable () -> Unit) = captureRoboImage("build/layar/$nama.png") { TemaCermin(gelap, isi) }
-    @Composable private fun Sesi(senam: Senam?, teks: String?, ui: SesiUi) = SesiScreen(senam, teks, 0, ui, wajah, {}, {}, {}, {}) {}
+    @Composable private fun Sesi(senam: Senam?, teks: String?, ui: SesiUi) = SesiScreen(senam, teks, 0, ui, wajah, {}, {}, {}, {}) { Orang() }
 
     @Test fun beranda() = potret("beranda") { BerandaScreen(riwayat, {}, {}, {}, kini) }
     @Test fun berandaBaruGelap() = potret("beranda-gelap", true) { BerandaScreen(emptyList(), {}, {}, {}, kini) }
@@ -50,4 +51,26 @@ class TampilanTest {
         java.io.File("build/layar/kartu.png").outputStream().use { kartuSkor(RuntimeEnvironment.getApplication(), hasil).compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
         check(BitmapFactory.decodeFile("build/layar/kartu.png").height == 1920)
     }
+}
+
+/** Orang gambar untuk contoh layar kamera di toko, sejajar dengan titik wajah contoh. */
+@Composable
+private fun Orang() = androidx.compose.foundation.Canvas(androidx.compose.ui.Modifier.fillMaxSize()) {
+    val t = maxOf(size.height, size.width / .75f); val l = t * .75f
+    fun o(x: Float, y: Float) = androidx.compose.ui.geometry.Offset(size.width / 2 + (x - .5f) * l, size.height / 2 + (y - .5f) * t)
+    fun c(w: Long) = androidx.compose.ui.graphics.Color(w)
+    fun bulat(x: Float, y: Float, rx: Float, ry: Float, w: Long) = drawOval(c(w), o(x - rx, y - ry), androidx.compose.ui.geometry.Size(2 * rx * l, 2 * ry * t))
+    drawRect(c(0xFFF6D9C9)); bulat(.88f, .12f, .3f, .2f, 0xFFFBE8DC)
+    bulat(.5f, .36f, .29f, .27f, 0xFF2B1A17)
+    bulat(.5f, 1.12f, .46f, .27f, 0xFF1B2BD1)
+    drawRect(c(0xFFB97F5F), o(.41f, .7f), androidx.compose.ui.geometry.Size(.18f * l, .19f * t)); bulat(.5f, .885f, .09f, .03f, 0xFFB97F5F)
+    bulat(.245f, .47f, .035f, .045f, 0xFFC68C6A); bulat(.755f, .47f, .035f, .045f, 0xFFC68C6A)
+    bulat(.5f, .49f, .25f, .29f, 0xFFD39B78)
+    drawArc(c(0xFF2B1A17), 180f, 180f, true, o(.25f, .19f), androidx.compose.ui.geometry.Size(.5f * l, .22f * t))
+    for (x in listOf(.4f, .6f)) {
+        bulat(x, .4f, .042f, .02f, 0xFFFFFFFF); bulat(x, .4f, .02f, .018f, 0xFF2B1A17)
+        drawLine(c(0xFF2B1A17), o(x - .05f, .355f), o(x + .05f, .35f), .012f * t, androidx.compose.ui.graphics.StrokeCap.Round)
+    }
+    drawLine(c(0xFFB97F5F), o(.5f, .43f), o(.515f, .53f), .008f * t, androidx.compose.ui.graphics.StrokeCap.Round)
+    bulat(.5f, .645f, .11f, .042f, 0xFFB5485A); bulat(.5f, .64f, .08f, .02f, 0xFF430510)
 }

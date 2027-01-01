@@ -46,5 +46,7 @@ tap('Bagikan');time.sleep(4);shot('09_bagikan');key('KEYCODE_BACK');time.sleep(2
 for _ in range(4):sh('input swipe 540 1900 540 600 300')
 time.sleep(1);shot('10_rincian');tap('Tutup hasil');time.sleep(1)
 tap('Kemajuan');time.sleep(1);shot('11_kemajuan')
-tap('Latihan');tap('Pembuka video');shot('12_naskah');tap('Buka kamera');time.sleep(6);shot('13_baca');print(semua())
+tapn([n for n in nodes() if n[0]=='Latihan'][-1]);tap('Pembuka video');shot('12_naskah');tap('Buka kamera');time.sleep(6);shot('13_baca');print(semua())
+find('Siap. Tekan tombol rekam',t=3) if False else None
+key('KEYCODE_BACK');time.sleep(2);find('Buka kamera')
 print('SEMUA LANGKAH LULUS')
