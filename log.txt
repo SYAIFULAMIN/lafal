@@ -1,0 +1,18 @@
+[('Latihan hari ini, 1 dari 3', ''), ('Bentuk vokal', ''), ('Tirukan A, I, U, E, O. Sekitar 1 menit.', ''), ('Mulai', ''), ('Mulai kebiasaanmu hari ini', ''), ('', 'Latihan 0 hari pekan ini'), ('Nilai video dari galeri', ''), ('Rekaman yang sudah ada', ''), ('Cermin Bicara', ''), ('', 'Tentang aplikasi'), ('Beranda', ''), ('Latihan', ''), ('Kemajuan', '')]
+ketuk Tentang aplikasi
+ketuk Mulai
+ketuk Izinkan kamera
+ketuk While using the app
+[('', 'Tutup latihan'), ('Wajah tidak terlihat. Posisikan wajah di tengah', ''), ('A', ''), ('1 dari 5', ''), ('Jatuhkan rahang, lidah rebah di dasar mulut. Dua jari harus bisa masuk.', ''), ('', 'Lama menahan bentuk'), ('Lewati huruf ini', '')]
+ketuk Tutup latihan
+ketuk Nilai video dari galeri
+[('This app can only access the photos you select', ''), ('Recent', ''), ('', 'Video taken on Jan 1, 2027, 12:04:21\u202fAM with duration 00:09'), ('00:09', ''), ('', 'Cancel'), ('', 'Photos'), ('Photos', ''), ('', 'Albums'), ('Albums', '')]
+[('', 'Skor 79 dari 100'), ('Dasarnya kuat, tinggal dipertajam', ''), ('Terkuat di bukaan mulut. Durasi bicara 7 detik.', ''), ('Perbaiki ini dulu', ''), ('Bedakan bentuk tiap vokal', ''), ('Bibirmu kurang berpindah antara melebar dan membulat, jadi I, U, E, O terdengar mirip. Latih perpindahan ekstremnya dulu.', ''), ('Senyum lalu monyong', ''), ('Rincian', ''), ('', 'Tutup hasil'), ('Hasil', ''), ('', 'Simpan gambar skor'), ('Video lain', ''), ('Bagikan', '')]
+ketuk Simpan gambar skor
+ketuk Bagikan
+ketuk Tutup hasil
+ketuk Kemajuan
+ketuk Pembuka video
+ketuk Buka kamera
+[('', 'Tutup latihan'), ('Baca naskah', ''), ('Halo semuanya, selamat datang kembali.\n\nHari ini saya mau berbagi satu kebiasaan kecil yang mengubah cara saya bekerja. Caranya sederhana, tidak butuh alat mahal, dan bisa kamu coba malam ini juga.\n\nSebelum mulai, coba ingat satu tugas yang terus kamu tunda. Sudah ketemu? Simpan dulu di kepala, karena sebentar lagi kita selesaikan bersama.', ''), ('Wajah tidak terlihat. Posisikan wajah di tengah', ''), ('', 'Mulai rekam')]
+SEMUA LANGKAH LULUS

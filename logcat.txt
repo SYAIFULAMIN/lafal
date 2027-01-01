@@ -1,0 +1,200 @@
+01-01 00:10:33.033  2812  2812 D VideoCapture:     16:9 -> [1280x720]
+01-01 00:10:33.033  2812  2812 D VideoCapture:   QHD:
+01-01 00:10:33.033  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.033  2812  2812 D VideoCapture:     4:3 -> [1920x1440]
+01-01 00:10:33.033  2812  2812 D VideoCapture:     16:9 -> []
+01-01 00:10:33.033  2812  2812 D VideoCapture: }
+01-01 00:10:33.033  2812  2812 D VideoCapture: orderedQualityToSizesMap = {ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}=[1280x720]}
+01-01 00:10:33.033  2812  2812 D VideoCapture: Set custom ordered resolutions = [1280x720]
+01-01 00:10:33.033  2812  2812 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = VideoCapture:androidx.camera.video.VideoCapture-41fb2268-62c8-4e99-9a51-9364a44a0d56
+01-01 00:10:33.033  2812  2812 D VideoCapture: Update custom order resolutions: requestedDynamicRange = DynamicRange@942e6d3{encoding=SDR, bitDepth=8}, sessionType = 0, targetFrameRate = [0, 0]
+01-01 00:10:33.033  2812  2812 D VideoCapture: supportedQualities = [ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}]
+01-01 00:10:33.033  2812  2812 D VideoCapture: Found selectedQualities [ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}] by QualitySelector{preferredQualities=[ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}, fallbackRule=1}}
+01-01 00:10:33.033  2812  2812 D VideoCapture: supportedQualityToSizeMap = {ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}=1280x720}
+01-01 00:10:33.033  2812  2812 D VideoCapture: supportedResolutions = [1920x1440, 1920x1080, 1920x960, 1600x1200, 1440x1080, 1280x960, 1280x720, 1024x768, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144]
+01-01 00:10:33.033  2812  2812 D VideoCapture: qualityRatioTable = QualityRatioToResolutionsTable {
+01-01 00:10:33.033  2812  2812 D VideoCapture:   UHD:
+01-01 00:10:33.033  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.033  2812  2812 D VideoCapture:     4:3 -> []
+01-01 00:10:33.033  2812  2812 D VideoCapture:     16:9 -> []
+01-01 00:10:33.033  2812  2812 D VideoCapture:   SD:
+01-01 00:10:33.033  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.033  2812  2812 D VideoCapture:     4:3 -> [800x600, 640x480, 352x288]
+01-01 00:10:33.033  2812  2812 D VideoCapture:     16:9 -> [640x360]
+01-01 00:10:33.033  2812  2812 D VideoCapture:   FHD:
+01-01 00:10:33.033  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.033  2812  2812 D VideoCapture:     4:3 -> [1600x1200, 1440x1080]
+01-01 00:10:33.033  2812  2812 D VideoCapture:     16:9 -> [1920x1080]
+01-01 00:10:33.033  2812  2812 D VideoCapture:   HD:
+01-01 00:10:33.033  2812  2812 D VideoCapture:     DEFAULT -> [1280x720]
+01-01 00:10:33.033  2812  2812 D VideoCapture:     4:3 -> [1024x768, 1280x960]
+01-01 00:10:33.033  2812  2812 D VideoCapture:     16:9 -> [1280x720]
+01-01 00:10:33.033  2812  2812 D VideoCapture:   QHD:
+01-01 00:10:33.033  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.033  2812  2812 D VideoCapture:     4:3 -> [1920x1440]
+01-01 00:10:33.033  2812  2812 D VideoCapture:     16:9 -> []
+01-01 00:10:33.033  2812  2812 D VideoCapture: }
+01-01 00:10:33.033  2812  2812 D VideoCapture: orderedQualityToSizesMap = {ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}=[1280x720]}
+01-01 00:10:33.033  2812  2812 D VideoCapture: Set custom ordered resolutions = [1280x720]
+01-01 00:10:33.034  2812  2812 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = VideoCapture:androidx.camera.video.VideoCapture-41fb2268-62c8-4e99-9a51-9364a44a0d56
+01-01 00:10:33.034  2812  2812 D VideoCapture: Update custom order resolutions: requestedDynamicRange = DynamicRange@942e6d3{encoding=SDR, bitDepth=8}, sessionType = 0, targetFrameRate = [0, 0]
+01-01 00:10:33.034  2812  2812 D VideoCapture: supportedQualities = [ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}]
+01-01 00:10:33.034  2812  2812 D VideoCapture: Found selectedQualities [ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}] by QualitySelector{preferredQualities=[ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}, fallbackRule=1}}
+01-01 00:10:33.034  2812  2812 D VideoCapture: supportedQualityToSizeMap = {ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}=1280x720}
+01-01 00:10:33.034  2812  2812 D VideoCapture: supportedResolutions = [1920x1440, 1920x1080, 1920x960, 1600x1200, 1440x1080, 1280x960, 1280x720, 1024x768, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144]
+01-01 00:10:33.034  2812  2812 D VideoCapture: qualityRatioTable = QualityRatioToResolutionsTable {
+01-01 00:10:33.034  2812  2812 D VideoCapture:   UHD:
+01-01 00:10:33.034  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.034  2812  2812 D VideoCapture:     4:3 -> []
+01-01 00:10:33.034  2812  2812 D VideoCapture:     16:9 -> []
+01-01 00:10:33.034  2812  2812 D VideoCapture:   SD:
+01-01 00:10:33.034  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.034  2812  2812 D VideoCapture:     4:3 -> [800x600, 640x480, 352x288]
+01-01 00:10:33.034  2812  2812 D VideoCapture:     16:9 -> [640x360]
+01-01 00:10:33.034  2812  2812 D VideoCapture:   FHD:
+01-01 00:10:33.034  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.034  2812  2812 D VideoCapture:     4:3 -> [1600x1200, 1440x1080]
+01-01 00:10:33.034  2812  2812 D VideoCapture:     16:9 -> [1920x1080]
+01-01 00:10:33.034  2812  2812 D VideoCapture:   HD:
+01-01 00:10:33.034  2812  2812 D VideoCapture:     DEFAULT -> [1280x720]
+01-01 00:10:33.034  2812  2812 D VideoCapture:     4:3 -> [1024x768, 1280x960]
+01-01 00:10:33.034  2812  2812 D VideoCapture:     16:9 -> [1280x720]
+01-01 00:10:33.034  2812  2812 D VideoCapture:   QHD:
+01-01 00:10:33.034  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.034  2812  2812 D VideoCapture:     4:3 -> [1920x1440]
+01-01 00:10:33.034  2812  2812 D VideoCapture:     16:9 -> []
+01-01 00:10:33.034  2812  2812 D VideoCapture: }
+01-01 00:10:33.034  2812  2812 D VideoCapture: orderedQualityToSizesMap = {ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}=[1280x720]}
+01-01 00:10:33.034  2812  2812 D VideoCapture: Set custom ordered resolutions = [1280x720]
+01-01 00:10:33.037  2812  2812 D CXCP    : resolvedDynamicRanges = {androidx.camera.video.impl.VideoCaptureConfig@ce544a=DynamicRange@942e6d3{encoding=SDR, bitDepth=8}, androidx.camera.core.impl.ImageAnalysisConfig@ab8d5b5=DynamicRange@942e6d3{encoding=SDR, bitDepth=8}, androidx.camera.core.impl.PreviewConfig@95e1dec=DynamicRange@942e6d3{encoding=SDR, bitDepth=8}}
+01-01 00:10:33.037  2812  2812 D CXCP    : resolveSpecsBySettings: featureSettings = FeatureSettings(cameraMode=0, requiredMaxBitDepth=8, hasVideoCapture=true, videoStabilization=UNSPECIFIED, isUltraHdrOn=false, isHighSpeedOn=false, isFeatureComboInvocation=false, requiresFeatureComboQuery=false, targetFpsRange=[0, 0], isStrictFpsRequired=false)
+01-01 00:10:33.038  2812  2812 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = VideoCapture:androidx.camera.video.VideoCapture-41fb2268-62c8-4e99-9a51-9364a44a0d56
+01-01 00:10:33.038  2812  2812 D VideoCapture: Update custom order resolutions: requestedDynamicRange = DynamicRange@942e6d3{encoding=SDR, bitDepth=8}, sessionType = 0, targetFrameRate = [0, 0]
+01-01 00:10:33.038  2812  2812 D VideoCapture: supportedQualities = [ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}]
+01-01 00:10:33.038  2812  2812 D VideoCapture: Found selectedQualities [ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}] by QualitySelector{preferredQualities=[ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}, fallbackRule=1}}
+01-01 00:10:33.038  2812  2812 D VideoCapture: supportedQualityToSizeMap = {ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}=1280x720}
+01-01 00:10:33.038  2812  2812 D VideoCapture: supportedResolutions = [1920x1440, 1920x1080, 1920x960, 1600x1200, 1440x1080, 1280x960, 1280x720, 1024x768, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144]
+01-01 00:10:33.038  2812  2812 D VideoCapture: qualityRatioTable = QualityRatioToResolutionsTable {
+01-01 00:10:33.038  2812  2812 D VideoCapture:   UHD:
+01-01 00:10:33.038  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.038  2812  2812 D VideoCapture:     4:3 -> []
+01-01 00:10:33.038  2812  2812 D VideoCapture:     16:9 -> []
+01-01 00:10:33.038  2812  2812 D VideoCapture:   SD:
+01-01 00:10:33.038  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.038  2812  2812 D VideoCapture:     4:3 -> [800x600, 640x480, 352x288]
+01-01 00:10:33.038  2812  2812 D VideoCapture:     16:9 -> [640x360]
+01-01 00:10:33.038  2812  2812 D VideoCapture:   FHD:
+01-01 00:10:33.038  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.038  2812  2812 D VideoCapture:     4:3 -> [1600x1200, 1440x1080]
+01-01 00:10:33.038  2812  2812 D VideoCapture:     16:9 -> [1920x1080]
+01-01 00:10:33.038  2812  2812 D VideoCapture:   HD:
+01-01 00:10:33.038  2812  2812 D VideoCapture:     DEFAULT -> [1280x720]
+01-01 00:10:33.038  2812  2812 D VideoCapture:     4:3 -> [1024x768, 1280x960]
+01-01 00:10:33.038  2812  2812 D VideoCapture:     16:9 -> [1280x720]
+01-01 00:10:33.038  2812  2812 D VideoCapture:   QHD:
+01-01 00:10:33.038  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.038  2812  2812 D VideoCapture:     4:3 -> [1920x1440]
+01-01 00:10:33.038  2812  2812 D VideoCapture:     16:9 -> []
+01-01 00:10:33.038  2812  2812 D VideoCapture: }
+01-01 00:10:33.038  2812  2812 D VideoCapture: orderedQualityToSizesMap = {ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}=[1280x720]}
+01-01 00:10:33.038  2812  2812 D VideoCapture: Set custom ordered resolutions = [1280x720]
+01-01 00:10:33.045  2812  2812 D CXCP    : resolveSpecsBySettings: featureSettings = FeatureSettings(cameraMode=0, requiredMaxBitDepth=8, hasVideoCapture=true, videoStabilization=UNSPECIFIED, isUltraHdrOn=false, isHighSpeedOn=false, isFeatureComboInvocation=false, requiresFeatureComboQuery=false, targetFpsRange=[0, 0], isStrictFpsRequired=false)
+01-01 00:10:33.045  2812  2812 D CameraQuirks: camera2 CameraQuirks = CloseCaptureSessionOnVideoQuirk | FinalizeSessionOnCloseQuirk
+01-01 00:10:33.045  2812  2812 D CameraQuirks: camera2 CameraQuirks = CloseCaptureSessionOnVideoQuirk | FinalizeSessionOnCloseQuirk
+01-01 00:10:33.050  2812  2812 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = VideoCapture:androidx.camera.video.VideoCapture-41fb2268-62c8-4e99-9a51-9364a44a0d56
+01-01 00:10:33.051  2812  2812 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+01-01 00:10:33.051  2812  2812 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+01-01 00:10:33.051  2812  2812 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+01-01 00:10:33.051  2812  2812 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+01-01 00:10:33.051  2812  2812 D VideoCapture: Update custom order resolutions: requestedDynamicRange = DynamicRange@942e6d3{encoding=SDR, bitDepth=8}, sessionType = 0, targetFrameRate = [0, 0]
+01-01 00:10:33.051  2812  2812 D VideoCapture: supportedQualities = [ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}]
+01-01 00:10:33.051  2812  2812 D VideoCapture: Found selectedQualities [ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}] by QualitySelector{preferredQualities=[ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}, fallbackRule=1}}
+01-01 00:10:33.051  2812  2812 D VideoCapture: supportedQualityToSizeMap = {ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}=1280x720}
+01-01 00:10:33.051  2812  2812 D VideoCapture: supportedResolutions = [1920x1440, 1920x1080, 1920x960, 1600x1200, 1440x1080, 1280x960, 1280x720, 1024x768, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144]
+01-01 00:10:33.051  2812  2812 D VideoCapture: qualityRatioTable = QualityRatioToResolutionsTable {
+01-01 00:10:33.051  2812  2812 D VideoCapture:   UHD:
+01-01 00:10:33.051  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.051  2812  2812 D VideoCapture:     4:3 -> []
+01-01 00:10:33.051  2812  2812 D VideoCapture:     16:9 -> []
+01-01 00:10:33.051  2812  2812 D VideoCapture:   SD:
+01-01 00:10:33.051  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.051  2812  2812 D VideoCapture:     4:3 -> [800x600, 640x480, 352x288]
+01-01 00:10:33.051  2812  2812 D VideoCapture:     16:9 -> [640x360]
+01-01 00:10:33.051  2812  2812 D VideoCapture:   FHD:
+01-01 00:10:33.051  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.051  2812  2812 D VideoCapture:     4:3 -> [1600x1200, 1440x1080]
+01-01 00:10:33.051  2812  2812 D VideoCapture:     16:9 -> [1920x1080]
+01-01 00:10:33.051  2812  2812 D VideoCapture:   HD:
+01-01 00:10:33.051  2812  2812 D VideoCapture:     DEFAULT -> [1280x720]
+01-01 00:10:33.051  2812  2812 D VideoCapture:     4:3 -> [1024x768, 1280x960]
+01-01 00:10:33.051  2812  2812 D VideoCapture:     16:9 -> [1280x720]
+01-01 00:10:33.051  2812  2812 D VideoCapture:   QHD:
+01-01 00:10:33.051  2812  2812 D VideoCapture:     DEFAULT -> []
+01-01 00:10:33.051  2812  2812 D VideoCapture:     4:3 -> [1920x1440]
+01-01 00:10:33.051  2812  2812 D VideoCapture:     16:9 -> []
+01-01 00:10:33.051  2812  2812 D VideoCapture: }
+01-01 00:10:33.051  2812  2812 D VideoCapture: orderedQualityToSizesMap = {ConstantQuality{value=5, highSpeedValue=2003, name=HD, typicalSizes=[1280x720]}=[1280x720]}
+01-01 00:10:33.051  2812  2812 D VideoCapture: Set custom ordered resolutions = [1280x720]
+01-01 00:10:33.309  2812  2812 D VirtualCameraAdapter: Selected child size: 1280x720, useCase: VideoCapture:androidx.camera.video.VideoCapture-41fb2268-62c8-4e99-9a51-9364a44a0d56
+01-01 00:10:33.310  2812  2812 D VideoCapture: onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=720x1280, originalConfiguredResolution=1280x720, dynamicRange=DynamicRange@783678f{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@3b6b987, zslDisabled=true}, secondaryStreamSpec null
+01-01 00:10:33.310  2812  2812 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+01-01 00:10:33.310  2812  2812 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+01-01 00:10:33.310  2812  2812 D MediaConfigUtil: Resolving MediaInfo for MediaSpec: MediaSpec{videoSpec=VideoSpec{qualitySelector=QualitySelector{preferredQualities=[ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}, fallbackRule=1}}, encodeFrameRate=0, bitrate=0, aspectRatio=-1, mimeType=<Unspecified>}, audioSpec=AudioSpec{bitrate=0, sourceFormat=-1, source=-1, sampleRate=0, channelCount=-1, mimeType=<Unspecified>}, outputFormat=-1}, DynamicRange: DynamicRange@783678f{encoding=SDR, bitDepth=8}, EncoderProfiles: VideoValidatedEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}], defaultAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}, defaultVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}}
+01-01 00:10:33.310  2812  2812 D MediaConfigUtil: Resolved CompatibleProfiles: CompatibleProfiles(encoderProfiles=VideoValidatedEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}], defaultAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}, defaultVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}}, videoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}, audioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1})
+01-01 00:10:33.310  2812  2812 D MediaConfigUtil: Resolved MediaInfo by CompatibleProfiles: MediaInfo(containerInfo=ContainerInfo(outputFormat=0, compatibleEncoderProfiles=VideoValidatedEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}], defaultAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}, defaultVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}}), videoMimeInfo=VideoMimeInfo(mimeType=video/avc, profile=-1, compatibleVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}), audioMimeInfo=AudioMimeInfo(mimeType=audio/3gpp, profile=-1, compatibleAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}))
+01-01 00:10:33.310  2812  2812 D VideoCapture: VideoCapture#onSessionStart: cameraID = virtual-1-c0ae65cf-d8e5-4fff-ac00-244c01573358
+01-01 00:10:33.310  2812  2812 D VideoCapture: expectedFrameRate = [30, 30], originalCropRect = Rect(0, 0 - 720, 1280), mCropRect = Rect(0, 0 - 720, 1280), nodeResolution = 720x1280, mRotationDegrees = 0, isBufferRotationRequired = false, mHasCompensatingTransformation = false, camera timebase = REALTIME, hasGlProcessing = true, processing timebase = REALTIME
+01-01 00:10:33.314  2812  4961 D Recorder: Video source has transitioned to state: CONFIGURING
+01-01 00:10:33.360  2812  4967 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+01-01 00:10:33.372  2812  4967 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+01-01 00:10:33.372  2812  4967 D Recorder: resolvedEncoderProfiles = VideoValidatedEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}], defaultAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}, defaultVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}}
+01-01 00:10:33.374  2812  4967 D MediaConfigUtil: Resolving MediaInfo for MediaSpec: MediaSpec{videoSpec=VideoSpec{qualitySelector=QualitySelector{preferredQualities=[ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=4, highSpeedValue=2002, name=SD, typicalSizes=[720x480, 640x480]}, fallbackRule=1}}, encodeFrameRate=0, bitrate=0, aspectRatio=-1, mimeType=<Unspecified>}, audioSpec=AudioSpec{bitrate=0, sourceFormat=-1, source=-1, sampleRate=0, channelCount=-1, mimeType=<Unspecified>}, outputFormat=-1}, DynamicRange: DynamicRange@783678f{encoding=SDR, bitDepth=8}, EncoderProfiles: VideoValidatedEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}], defaultAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}, defaultVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}}
+01-01 00:10:33.374  2812  4967 D MediaConfigUtil: Resolved CompatibleProfiles: CompatibleProfiles(encoderProfiles=VideoValidatedEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}], defaultAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}, defaultVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}}, videoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}, audioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1})
+01-01 00:10:33.385   444  5076 I CameraService: CameraService::connect call (PID 2812 "com.syaifulamin.cerminbicara", camera ID 1) and Camera API version 2
+01-01 00:10:33.386   444  5076 I Camera2ClientBase: Camera 1: Opened. Client: com.syaifulamin.cerminbicara (PID 2812, UID 10192)
+01-01 00:10:33.388  2812  4967 D MediaConfigUtil: Resolved MediaInfo by CompatibleProfiles: MediaInfo(containerInfo=ContainerInfo(outputFormat=0, compatibleEncoderProfiles=VideoValidatedEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}], defaultAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}, defaultVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}}), videoMimeInfo=VideoMimeInfo(mimeType=video/avc, profile=-1, compatibleVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}), audioMimeInfo=AudioMimeInfo(mimeType=audio/3gpp, profile=-1, compatibleAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}))
+01-01 00:10:33.391  2812  4967 D Recorder: resolvedMediaInfo = MediaInfo(containerInfo=ContainerInfo(outputFormat=0, compatibleEncoderProfiles=VideoValidatedEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}], defaultAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}, defaultVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}}), videoMimeInfo=VideoMimeInfo(mimeType=video/avc, profile=-1, compatibleVideoProfile=VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=1200000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}), audioMimeInfo=AudioMimeInfo(mimeType=audio/3gpp, profile=-1, compatibleAudioProfile=AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}))
+01-01 00:10:33.393  2812  4967 D Recorder: Video source has transitioned to state: ACTIVE_NON_STREAMING
+01-01 00:10:33.393  2812  4967 D VideoConfigUtil: Resolved capture/encode frame rate 30fps/30fps, [Expected operating range: [30, 30]]
+01-01 00:10:33.393  2812  4967 D VideoConfigUtil: Base Bitrate(1200000bps) * Bit Depth Ratio (8 / 8) * Frame Rate Ratio(30 / 30) * Width Ratio(720 / 1280) * Height Ratio(1280 / 720) = 1200000
+01-01 00:10:33.393  2812  4967 W VideoConfigUtil: Unsupported mime type video/avc or profile level -1. Data space is unspecified.
+01-01 00:10:33.394  2812  4967 D VideoEncoderSession: Create VideoEncoderSession: VideoEncoderSession@200197906 for androidx.camera.core.SurfaceRequest@d4c95bd
+01-01 00:10:33.417  2812  2812 D VideoCapture: Stream info update: old: StreamInfo{id=0, streamState=INACTIVE, inProgressTransformationInfo=null} new: StreamInfo{id=0, streamState=INACTIVE, inProgressTransformationInfo=null}
+01-01 00:10:33.489  2812  4967 D VideoEncoder: mInputTimebase = REALTIME
+01-01 00:10:33.489  2812  4967 D VideoEncoder: mMediaFormat = {color-transfer=3, color-format=2130708361, i-frame-interval=1, mime=video/avc, width=720, bitrate=1200000, color-range=1, frame-rate=30, color-standard=1, height=1280}
+01-01 00:10:33.489  2812  4967 D VideoEncoder: mCaptureToEncodeFrameRateRatio = 1/1
+01-01 00:10:33.490  2812  4967 D VideoEncoder: mMediaCodec.reset()
+01-01 00:10:33.565  2812  4967 D VideoEncoder: mMediaCodec.setCallback()
+01-01 00:10:33.568  2812  4967 D VideoEncoder: mMediaCodec.configure()
+01-01 00:10:33.585  2812  4967 D VideoEncoder: Transitioning encoder internal state: null --> CONFIGURED
+01-01 00:10:33.585  2812  4967 D VideoEncoderSession: provide surface: Surface(name=null)/@0xf5dff0e
+01-01 00:10:33.609  2812  4967 D Recorder: VideoEncoder is created. androidx.camera.video.internal.encoder.EncoderImpl@b7efe1a
+01-01 00:10:33.722  2812  2812 D VideoCapture: Stream info update: old: StreamInfo{id=0, streamState=INACTIVE, inProgressTransformationInfo=null} new: StreamInfo{id=257818382, streamState=INACTIVE, inProgressTransformationInfo=null}
+01-01 00:10:33.997  2812  4946 D VideoCapture: cameraCaptureResult timestampNs = 158712083550, current system uptimeMs = 158847, current system realtimeMs = 158847
+01-01 00:10:36.217  2812  2906 I in.cerminbicara: NativeAlloc concurrent copying GC freed 199943(7388KB) AllocSpace objects, 3(2376KB) LOS objects, 49% free, 10MB/20MB, paused 22us,22us total 327.990ms
+01-01 00:10:38.823  2812  2906 I in.cerminbicara: NativeAlloc concurrent copying GC freed 23279(884KB) AllocSpace objects, 1(1204KB) LOS objects, 49% free, 9070KB/17MB, paused 16us,3.857ms total 140.127ms
+01-01 00:10:41.273  6976  6976 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 00:10:41.279  6976  6976 I AndroidRuntime: Using default boot image
+01-01 00:10:41.279  6976  6976 I AndroidRuntime: Leaving lock profiling enabled
+01-01 00:10:41.379  2812  2906 I in.cerminbicara: NativeAlloc concurrent copying GC freed 18423(769KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 9038KB/17MB, paused 107us,15us total 265.687ms
+01-01 00:10:41.554  6976  6976 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 00:10:42.970  6976  6976 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d6b4; boundsInParent: Rect(0, 0 - 1008, 863); boundsInScreen: Rect(36, 1189 - 1044, 2052); boundsInWindow: Rect(36, 1189 - 1044, 2052); packageName: com.syaifulamin.cerminbicara; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 00:10:43.123  6976  6976 D AndroidRuntime: Shutting down VM
+01-01 00:10:44.316  2812  2812 D VideoCapture: VideoCapture#onSessionStop
+01-01 00:10:44.316  2812  2812 D VideoCapture: SourceStreamRequirementObserver#close: mIsSourceStreamRequired = false
+01-01 00:10:44.322  2812  4961 D Recorder: Video source has transitioned to state: INACTIVE
+01-01 00:10:44.333  2812  4967 D VideoEncoderSession: Surface can be closed: Surface(name=null)/@0xf5dff0e
+01-01 00:10:44.333  2812  4967 D VideoEncoderSession: closeInternal in READY state
+01-01 00:10:44.333  2812  4967 D Recorder: VideoEncoder can be released: androidx.camera.video.internal.encoder.EncoderImpl@b7efe1a
+01-01 00:10:44.333  2812  4967 D VideoEncoderSession: VideoEncoder is releasing: androidx.camera.video.internal.encoder.EncoderImpl@b7efe1a
+01-01 00:10:44.333  2812  4967 D VideoEncoder: releaseInternal
+01-01 00:10:44.333  2812  4967 D VideoEncoder: mMediaCodec.start() before release to avoid thread leak
+01-01 00:10:44.404  2812  4967 D VideoEncoder: mMediaCodec.release()
+01-01 00:10:44.560  2812  4967 D VideoEncoder: Transitioning encoder internal state: CONFIGURED --> RELEASED
+01-01 00:10:44.580  2812  5017 W in.cerminbicara: Long monitor contention with owner CXCP-BG-03 (4997) at void android.hardware.camera2.impl.CameraDeviceImpl.flush()(CameraDeviceImpl.java:1410) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 196ms
+01-01 00:10:45.306  2812  2812 D SurfaceProcessorNode: Downstream VideoCapture failed to provide Surface.
+01-01 00:10:46.448  7117  7117 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 00:10:46.453  7117  7117 I AndroidRuntime: Using default boot image
+01-01 00:10:46.453  7117  7117 I AndroidRuntime: Leaving lock profiling enabled
+01-01 00:10:46.528  7117  7117 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 00:10:47.562  7117  7117 D AndroidRuntime: Shutting down VM
